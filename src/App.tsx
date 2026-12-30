@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BrandingDialog } from '@/components/BrandingDialog'
+import { EvaluatorSignatureCard } from '@/components/EvaluatorSignatureCard'
 import { HeaderBar } from '@/components/HeaderBar'
 import { HistoryDialog } from '@/components/HistoryDialog'
 import { OverallFeedbackCard } from '@/components/OverallFeedbackCard'
@@ -93,6 +94,12 @@ export function App() {
           <OverallFeedbackCard
             value={draft.details.overallNotes}
             onChange={(value) => updateDetails('overallNotes', value)}
+          />
+
+          <EvaluatorSignatureCard
+            signatureDataUrl={draft.details.evaluatorSignature}
+            evaluatorName={draft.details.evaluatorName}
+            onChange={(value) => updateDetails('evaluatorSignature', value)}
           />
 
           <footer className="pt-2 text-center text-xs text-muted-foreground">

@@ -358,6 +358,7 @@ export function useGradingState() {
       details: {
         ...evaluation.details,
         level: evaluation.details.level ?? '',
+        evaluatorSignature: evaluation.details.evaluatorSignature ?? null,
         teamMembers: (evaluation.details.teamMembers ?? []).map((m) => ({ ...m })),
       },
       criteria: evaluation.criteria.map((c) => ({ ...c })),

@@ -241,9 +241,17 @@ export function PrintableGradingSheet({
       </div>
 
       {/* Evaluator Signature & Date */}
-      <div className="mt-10 grid grid-cols-2 gap-12 pt-4 print-avoid-break">
+      <div className="mt-8 grid grid-cols-2 gap-12 pt-4 print-avoid-break">
         <div>
-          <div className="h-10 border-b border-slate-700" />
+          <div className="flex h-16 items-end justify-start border-b border-slate-700 pb-1">
+            {details.evaluatorSignature && (
+              <img
+                src={details.evaluatorSignature}
+                alt="Evaluator signature"
+                className="max-h-14 max-w-[220px] object-contain"
+              />
+            )}
+          </div>
           <div className="mt-1.5 flex items-baseline justify-between text-xs">
             <span className="font-semibold text-slate-800">Evaluator Signature</span>
             {details.evaluatorName && (
@@ -252,7 +260,7 @@ export function PrintableGradingSheet({
           </div>
         </div>
         <div>
-          <div className="flex h-10 items-end border-b border-slate-700 pb-1 text-xs font-medium tabular-nums text-slate-900">
+          <div className="flex h-16 items-end border-b border-slate-700 pb-1 text-xs font-medium tabular-nums text-slate-900">
             {details.date || ''}
           </div>
           <div className="mt-1.5 text-xs font-semibold text-slate-800">Date</div>
