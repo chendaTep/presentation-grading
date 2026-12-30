@@ -22,6 +22,8 @@ export interface PresentationDetails {
   studentId: string
   teamMembers: TeamMember[]
   evaluatorName: string
+  evaluatorTitle: string
+  signatureLocation: string
   evaluatorSignature: string | null
   date: string
   overallNotes: string

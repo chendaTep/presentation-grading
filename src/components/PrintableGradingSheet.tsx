@@ -1,4 +1,4 @@
-import { formatCompactNumber, formatScore } from '@/lib/utils'
+import { formatCompactNumber, formatScore, parseFormalDate } from '@/lib/utils'
 import type {
   Criterion,
   PresentationDetails,
@@ -23,6 +23,7 @@ export function PrintableGradingSheet({
   percentage,
 }: PrintableGradingSheetProps) {
   const isTeam = details.gradingMode === 'team'
+  const formalDate = parseFormalDate(details.date)
 
   return (
     <div
@@ -240,30 +241,44 @@ export function PrintableGradingSheet({
         </div>
       </div>
 
-      {/* Evaluator Signature & Date */}
-      <div className="mt-8 grid grid-cols-2 gap-12 pt-4 print-avoid-break">
-        <div>
-          <div className="flex h-16 items-end justify-start border-b border-slate-700 pb-1">
+      {/* Formal Centered Signature Block (Real Paper Style) */}
+      <div className="mt-8 flex justify-center pt-2 print-avoid-break">
+        <div className="inline-flex min-w-[240px] flex-col items-center text-black">
+          {/* Date & Location line */}
+          <div className="text-center text-xs leading-snug">
+            {details.signatureLocation ? `${details.signatureLocation}, ` : ''}
+            {formalDate ? (
+              <>
+                {formalDate.month} {formalDate.day}
+                <sup className="text-[9px]">{formalDate.suffix}</sup>, {formalDate.year}
+              </>
+            ) : (
+              details.date || '________________________'
+            )}
+          </div>
+
+          {/* Role / Title */}
+          <div className="mt-0.5 text-center text-xs font-bold">
+            {details.evaluatorTitle || 'Classroom Teacher'}
+          </div>
+
+          {/* Centered Signature Area */}
+          <div className="my-2 flex h-16 w-48 items-center justify-center">
             {details.evaluatorSignature && (
               <img
                 src={details.evaluatorSignature}
                 alt="Evaluator signature"
-                className="max-h-14 max-w-[220px] object-contain"
+                className="max-h-16 max-w-full object-contain"
               />
             )}
           </div>
-          <div className="mt-1.5 flex items-baseline justify-between text-xs">
-            <span className="font-semibold text-slate-800">Evaluator Signature</span>
-            {details.evaluatorName && (
-              <span className="text-slate-600">{details.evaluatorName}</span>
-            )}
+
+          {/* Teacher Name aligned 1/3 across the signature */}
+          <div className="w-48 pl-[33.333%] text-left">
+            <span className="whitespace-nowrap text-xs font-bold uppercase tracking-wide text-black">
+              {details.evaluatorName || ''}
+            </span>
           </div>
-        </div>
-        <div>
-          <div className="flex h-16 items-end border-b border-slate-700 pb-1 text-xs font-medium tabular-nums text-slate-900">
-            {details.date || ''}
-          </div>
-          <div className="mt-1.5 text-xs font-semibold text-slate-800">Date</div>
         </div>
       </div>
     </div>

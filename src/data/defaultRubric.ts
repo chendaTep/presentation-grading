@@ -68,6 +68,8 @@ export function createInitialDraft(): GradingDraft {
       studentId: '',
       teamMembers: [],
       evaluatorName: '',
+      evaluatorTitle: 'Classroom Teacher',
+      signatureLocation: 'Phnom Penh',
       evaluatorSignature: null,
       date: getTodayDateString(),
       overallNotes: '',

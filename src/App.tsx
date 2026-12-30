@@ -99,7 +99,11 @@ export function App() {
           <EvaluatorSignatureCard
             signatureDataUrl={draft.details.evaluatorSignature}
             evaluatorName={draft.details.evaluatorName}
+            evaluatorTitle={draft.details.evaluatorTitle}
+            signatureLocation={draft.details.signatureLocation}
             onChange={(value) => updateDetails('evaluatorSignature', value)}
+            onChangeTitle={(value) => updateDetails('evaluatorTitle', value)}
+            onChangeLocation={(value) => updateDetails('signatureLocation', value)}
           />
 
           <footer className="pt-2 text-center text-xs text-muted-foreground">

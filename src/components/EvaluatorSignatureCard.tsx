@@ -2,18 +2,28 @@ import { useEffect, useRef, useState } from 'react'
 import { Eraser, PenTool, Upload } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { processLogoImage } from '@/lib/utils'
 
 interface EvaluatorSignatureCardProps {
   signatureDataUrl: string | null
   evaluatorName: string
+  evaluatorTitle: string
+  signatureLocation: string
   onChange: (dataUrl: string | null) => void
+  onChangeTitle: (title: string) => void
+  onChangeLocation: (location: string) => void
 }
 
 export function EvaluatorSignatureCard({
   signatureDataUrl,
   evaluatorName,
+  evaluatorTitle,
+  signatureLocation,
   onChange,
+  onChangeTitle,
+  onChangeLocation,
 }: EvaluatorSignatureCardProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -204,7 +214,28 @@ export function EvaluatorSignatureCard({
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-2">
+      <CardContent className="space-y-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="space-y-1">
+            <Label htmlFor="signature-location">Location (for PDF date line)</Label>
+            <Input
+              id="signature-location"
+              placeholder="e.g., Phnom Penh"
+              value={signatureLocation}
+              onChange={(e) => onChangeLocation(e.target.value)}
+            />
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="evaluator-title">Title / Role (above signature)</Label>
+            <Input
+              id="evaluator-title"
+              placeholder="e.g., Classroom Teacher"
+              value={evaluatorTitle}
+              onChange={(e) => onChangeTitle(e.target.value)}
+            />
+          </div>
+        </div>
+
         {isDrawingMode ? (
           <div className="relative overflow-hidden rounded-lg border border-dashed border-slate-300 bg-white">
             <canvas

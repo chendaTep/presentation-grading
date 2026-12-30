@@ -30,6 +30,53 @@ export function getTodayDateString(): string {
   return `${year}-${month}-${day}`
 }
 
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+]
+
+export function getOrdinalSuffix(day: number): string {
+  const mod100 = day % 100
+  if (mod100 >= 11 && mod100 <= 13) return 'th'
+  switch (day % 10) {
+    case 1:
+      return 'st'
+    case 2:
+      return 'nd'
+    case 3:
+      return 'rd'
+    default:
+      return 'th'
+  }
+}
+
+export function parseFormalDate(
+  dateStr: string,
+): { month: string; day: number; suffix: string; year: number } | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim())
+  if (!match) return null
+  const year = Number(match[1])
+  const monthIdx = Number(match[2]) - 1
+  const day = Number(match[3])
+  if (monthIdx < 0 || monthIdx > 11 || day < 1 || day > 31) return null
+  return {
+    month: MONTH_NAMES[monthIdx],
+    day,
+    suffix: getOrdinalSuffix(day),
+    year,
+  }
+}
+
 export function generateId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID()
