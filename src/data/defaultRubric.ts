@@ -2,11 +2,12 @@ import { generateId, getTodayDateString } from '@/lib/utils'
 import type { Criterion, GradingDraft, SchoolBranding } from '@/types/grading'
 
 export const DEFAULT_TARGET_TOTAL = 10
+export const DEFAULT_SCHOOL_LOGO = './school-logo.jpg'
 
 export const DEFAULT_BRANDING: SchoolBranding = {
-  schoolName: '',
+  schoolName: 'ASEAN School of Cambodia',
   subtitle: '',
-  logoDataUrl: null,
+  logoDataUrl: DEFAULT_SCHOOL_LOGO,
 }
 
 export function createDefaultCriteria(): Criterion[] {

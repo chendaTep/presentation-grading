@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Building2, ImagePlus, Trash2, Upload } from 'lucide-react'
+import { Building2, ImagePlus, RotateCcw, Trash2, Upload } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { DEFAULT_SCHOOL_LOGO } from '@/data/defaultRubric'
 import { processLogoImage } from '@/lib/utils'
 import type { SchoolBranding } from '@/types/grading'
 
@@ -108,6 +109,19 @@ export function BrandingDialog({
                     <Upload className="h-3.5 w-3.5" />
                     {branding.logoDataUrl ? 'Replace Logo' : 'Upload Logo'}
                   </Button>
+                  {branding.logoDataUrl !== DEFAULT_SCHOOL_LOGO && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() =>
+                        onUpdateBranding({ logoDataUrl: DEFAULT_SCHOOL_LOGO })
+                      }
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      Use Default Logo
+                    </Button>
+                  )}
                   {branding.logoDataUrl && (
                     <Button
                       type="button"
@@ -117,7 +131,7 @@ export function BrandingDialog({
                       onClick={() => onUpdateBranding({ logoDataUrl: null })}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
-                      Remove
+                      Hide Logo
                     </Button>
                   )}
                 </div>

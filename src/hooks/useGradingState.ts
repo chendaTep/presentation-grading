@@ -18,7 +18,7 @@ import type {
 
 const DRAFT_STORAGE_KEY = 'presentation-grader:draft:v1'
 const HISTORY_STORAGE_KEY = 'presentation-grader:history:v1'
-const BRANDING_STORAGE_KEY = 'presentation-grader:branding:v1'
+const BRANDING_STORAGE_KEY = 'presentation-grader:branding:v2'
 
 function loadFromStorage<T>(key: string, fallback: T): T {
   try {

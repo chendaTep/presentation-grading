@@ -177,13 +177,15 @@ export function PresentationDetailsCard({
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
-                <Label htmlFor="student-level">Level / Grade</Label>
+                <Label htmlFor="student-level">Level</Label>
                 <Input
                   id="student-level"
-                  list="level-suggestions"
-                  placeholder="e.g., Level 1, Beginner, Grade 10"
+                  placeholder="e.g., YL2, GEP4, K1"
                   value={details.level}
-                  onChange={(e) => onUpdateDetails('level', e.target.value)}
+                  onChange={(e) =>
+                    onUpdateDetails('level', e.target.value.toUpperCase())
+                  }
+                  className="uppercase"
                 />
               </div>
 
@@ -210,13 +212,15 @@ export function PresentationDetailsCard({
           ) : (
             <>
               <div className="space-y-1.5 sm:col-span-3">
-                <Label htmlFor="student-level">Level / Grade</Label>
+                <Label htmlFor="student-level">Level</Label>
                 <Input
                   id="student-level"
-                  list="level-suggestions"
-                  placeholder="e.g., Level 1, Beginner, Intermediate, Grade 10"
+                  placeholder="e.g., YL2, GEP4, K1"
                   value={details.level}
-                  onChange={(e) => onUpdateDetails('level', e.target.value)}
+                  onChange={(e) =>
+                    onUpdateDetails('level', e.target.value.toUpperCase())
+                  }
+                  className="uppercase"
                 />
               </div>
 
@@ -241,18 +245,6 @@ export function PresentationDetailsCard({
               </div>
             </>
           )}
-
-          <datalist id="level-suggestions">
-            <option value="Beginner" />
-            <option value="Intermediate" />
-            <option value="Advanced" />
-            <option value="Level 1" />
-            <option value="Level 2" />
-            <option value="Level 3" />
-            <option value="Level 4" />
-            <option value="Junior" />
-            <option value="Senior" />
-          </datalist>
         </div>
 
         {/* Team Members section (shown in Team mode) */}

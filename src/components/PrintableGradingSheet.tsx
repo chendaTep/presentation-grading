@@ -79,10 +79,10 @@ export function PrintableGradingSheet({
 
           <div className="col-span-3">
             <span className="font-semibold uppercase tracking-wide text-[10px] text-slate-500 block">
-              Level / Grade
+              Level
             </span>
-            <span className="text-xs font-semibold text-slate-900">
-              {details.level || '________________'}
+            <span className="text-xs font-semibold uppercase text-slate-900">
+              {details.level ? details.level.toUpperCase() : '________________'}
             </span>
           </div>
 
