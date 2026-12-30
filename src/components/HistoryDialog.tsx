@@ -62,6 +62,7 @@ export function HistoryDialog({
         .join(' ')
       const haystack = [
         item.details.title,
+        item.details.level,
         item.details.presenterName,
         item.details.evaluatorName,
         item.details.date,
@@ -89,7 +90,7 @@ export function HistoryDialog({
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search by topic, team, student, or evaluator..."
+                placeholder="Search by topic, level, team, student, or evaluator..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 className="pl-8"
@@ -176,6 +177,11 @@ export function HistoryDialog({
                           </>
                         )}
                       </Badge>
+                      {item.details.level && (
+                        <Badge variant="secondary" className="text-[11px]">
+                          {item.details.level}
+                        </Badge>
+                      )}
                       {isActive && <Badge variant="secondary">Active</Badge>}
                     </div>
 

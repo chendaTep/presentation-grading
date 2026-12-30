@@ -17,6 +17,7 @@ export interface SchoolBranding {
 export interface PresentationDetails {
   gradingMode: GradingMode
   title: string
+  level: string
   presenterName: string
   studentId: string
   teamMembers: TeamMember[]

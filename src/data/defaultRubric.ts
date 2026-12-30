@@ -62,6 +62,7 @@ export function createInitialDraft(): GradingDraft {
     details: {
       gradingMode: 'team',
       title: '',
+      level: '',
       presenterName: '',
       studentId: '',
       teamMembers: [],

@@ -135,9 +135,9 @@ export function PresentationDetailsCard({
       </CardHeader>
 
       <CardContent className="space-y-4">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
           {/* Topic / Title */}
-          <div className="space-y-1.5 sm:col-span-2">
+          <div className="space-y-1.5 sm:col-span-6">
             <Label htmlFor="presentation-title">Presentation Title / Topic</Label>
             <Input
               id="presentation-title"
@@ -148,7 +148,7 @@ export function PresentationDetailsCard({
           </div>
 
           {/* Presenter / Team Name */}
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 sm:col-span-3">
             <Label htmlFor="presenter-name">
               {details.gradingMode === 'team' ? 'Team / Group Name' : 'Student Name'}
             </Label>
@@ -165,49 +165,94 @@ export function PresentationDetailsCard({
           </div>
 
           {details.gradingMode === 'individual' ? (
-            <div className="space-y-1.5">
-              <Label htmlFor="student-id">Student ID / Class (optional)</Label>
-              <Input
-                id="student-id"
-                placeholder="e.g., STU-2026-014 / Class 12A"
-                value={details.studentId}
-                onChange={(e) => onUpdateDetails('studentId', e.target.value)}
-              />
-            </div>
+            <>
+              <div className="space-y-1.5 sm:col-span-3">
+                <Label htmlFor="student-id">Student ID (optional)</Label>
+                <Input
+                  id="student-id"
+                  placeholder="e.g., STU-2026-014"
+                  value={details.studentId}
+                  onChange={(e) => onUpdateDetails('studentId', e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-1.5 sm:col-span-2">
+                <Label htmlFor="student-level">Level / Grade</Label>
+                <Input
+                  id="student-level"
+                  list="level-suggestions"
+                  placeholder="e.g., Level 1, Beginner, Grade 10"
+                  value={details.level}
+                  onChange={(e) => onUpdateDetails('level', e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-1.5 sm:col-span-2">
+                <Label htmlFor="evaluator-name">Evaluator Name</Label>
+                <Input
+                  id="evaluator-name"
+                  placeholder="e.g., Dr. Sarah Chen"
+                  value={details.evaluatorName}
+                  onChange={(e) => onUpdateDetails('evaluatorName', e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-1.5 sm:col-span-2">
+                <Label htmlFor="evaluation-date">Date</Label>
+                <Input
+                  id="evaluation-date"
+                  type="date"
+                  value={details.date}
+                  onChange={(e) => onUpdateDetails('date', e.target.value)}
+                />
+              </div>
+            </>
           ) : (
-            <div className="space-y-1.5">
-              <Label htmlFor="evaluator-name">Evaluator Name</Label>
-              <Input
-                id="evaluator-name"
-                placeholder="e.g., Dr. Sarah Chen"
-                value={details.evaluatorName}
-                onChange={(e) => onUpdateDetails('evaluatorName', e.target.value)}
-              />
-            </div>
+            <>
+              <div className="space-y-1.5 sm:col-span-3">
+                <Label htmlFor="student-level">Level / Grade</Label>
+                <Input
+                  id="student-level"
+                  list="level-suggestions"
+                  placeholder="e.g., Level 1, Beginner, Intermediate, Grade 10"
+                  value={details.level}
+                  onChange={(e) => onUpdateDetails('level', e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-1.5 sm:col-span-3">
+                <Label htmlFor="evaluator-name">Evaluator Name</Label>
+                <Input
+                  id="evaluator-name"
+                  placeholder="e.g., Dr. Sarah Chen"
+                  value={details.evaluatorName}
+                  onChange={(e) => onUpdateDetails('evaluatorName', e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-1.5 sm:col-span-3">
+                <Label htmlFor="evaluation-date">Date</Label>
+                <Input
+                  id="evaluation-date"
+                  type="date"
+                  value={details.date}
+                  onChange={(e) => onUpdateDetails('date', e.target.value)}
+                />
+              </div>
+            </>
           )}
 
-          {details.gradingMode === 'individual' && (
-            <div className="space-y-1.5">
-              <Label htmlFor="evaluator-name">Evaluator Name</Label>
-              <Input
-                id="evaluator-name"
-                placeholder="e.g., Dr. Sarah Chen"
-                value={details.evaluatorName}
-                onChange={(e) => onUpdateDetails('evaluatorName', e.target.value)}
-              />
-            </div>
-          )}
-
-          {/* Date */}
-          <div className="space-y-1.5">
-            <Label htmlFor="evaluation-date">Date</Label>
-            <Input
-              id="evaluation-date"
-              type="date"
-              value={details.date}
-              onChange={(e) => onUpdateDetails('date', e.target.value)}
-            />
-          </div>
+          <datalist id="level-suggestions">
+            <option value="Beginner" />
+            <option value="Intermediate" />
+            <option value="Advanced" />
+            <option value="Level 1" />
+            <option value="Level 2" />
+            <option value="Level 3" />
+            <option value="Level 4" />
+            <option value="Junior" />
+            <option value="Senior" />
+          </datalist>
         </div>
 
         {/* Team Members section (shown in Team mode) */}

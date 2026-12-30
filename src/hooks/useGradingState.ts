@@ -285,6 +285,7 @@ export function useGradingState() {
         ? {
             ...prev.details,
             title: '',
+            level: '',
             presenterName: '',
             studentId: '',
             teamMembers: [],
@@ -356,6 +357,7 @@ export function useGradingState() {
       targetTotal: evaluation.targetTotal,
       details: {
         ...evaluation.details,
+        level: evaluation.details.level ?? '',
         teamMembers: (evaluation.details.teamMembers ?? []).map((m) => ({ ...m })),
       },
       criteria: evaluation.criteria.map((c) => ({ ...c })),

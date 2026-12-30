@@ -68,16 +68,25 @@ export function PrintableGradingSheet({
       {/* Presentation Details Block */}
       <div className="mt-4 rounded-md border border-slate-300 p-3.5 text-xs print-avoid-break">
         <div className="grid grid-cols-12 gap-x-4 gap-y-2.5">
-          <div className="col-span-12">
+          <div className="col-span-9">
             <span className="font-semibold uppercase tracking-wide text-[10px] text-slate-500 block">
               Presentation Topic / Title
             </span>
             <span className="text-sm font-semibold text-slate-900">
-              {details.title || '____________________________________________'}
+              {details.title || '________________________________________'}
             </span>
           </div>
 
-          <div className="col-span-6">
+          <div className="col-span-3">
+            <span className="font-semibold uppercase tracking-wide text-[10px] text-slate-500 block">
+              Level / Grade
+            </span>
+            <span className="text-xs font-semibold text-slate-900">
+              {details.level || '________________'}
+            </span>
+          </div>
+
+          <div className={!isTeam && details.studentId ? 'col-span-4' : 'col-span-5'}>
             <span className="font-semibold uppercase tracking-wide text-[10px] text-slate-500 block">
               {isTeam ? 'Team / Group Name' : 'Student Name'}
             </span>
@@ -87,9 +96,9 @@ export function PrintableGradingSheet({
           </div>
 
           {!isTeam && details.studentId && (
-            <div className="col-span-6">
+            <div className="col-span-3">
               <span className="font-semibold uppercase tracking-wide text-[10px] text-slate-500 block">
-                Student ID / Class
+                Student ID
               </span>
               <span className="text-xs font-medium text-slate-900">
                 {details.studentId}
@@ -97,7 +106,7 @@ export function PrintableGradingSheet({
             </div>
           )}
 
-          <div className={isTeam || !details.studentId ? 'col-span-4' : 'col-span-6'}>
+          <div className={!isTeam && details.studentId ? 'col-span-3' : 'col-span-4'}>
             <span className="font-semibold uppercase tracking-wide text-[10px] text-slate-500 block">
               Evaluator
             </span>
@@ -106,7 +115,7 @@ export function PrintableGradingSheet({
             </span>
           </div>
 
-          <div className={isTeam || !details.studentId ? 'col-span-2' : 'col-span-6'}>
+          <div className={!isTeam && details.studentId ? 'col-span-2' : 'col-span-3'}>
             <span className="font-semibold uppercase tracking-wide text-[10px] text-slate-500 block">
               Date
             </span>
